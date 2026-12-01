@@ -107,6 +107,8 @@ class _IBM_XML_ibm_db(XML):
         return process
 
 
+_CURRENT_SCHEMA_SQL = "SELECT CURRENT SCHEMA FROM SYSIBM.SYSDUMMY1"
+
 _DISCONNECT_MESSAGES = (
     'Connection is not active',
     'connection is no longer active',
@@ -465,10 +467,11 @@ class DB2Dialect_ibm_db(DB2Dialect):
     def _get_default_schema_name(self, connection):
         logger.debug("Fetching current schema from DB2")
         # Ask the server directly, since ibm_db_dbi's get_current_schema() can return '' for DSN-based credentials.
+        # Db2 for z/OS rejects a standalone VALUES statement (SQLCODE -142), so use SYSDUMMY1.
         if hasattr(connection, "exec_driver_sql"):
-            result = connection.exec_driver_sql("VALUES CURRENT SCHEMA")
+            result = connection.exec_driver_sql(_CURRENT_SCHEMA_SQL)
         else:  # SQLAlchemy < 1.4
-            result = connection.execute("VALUES CURRENT SCHEMA")
+            result = connection.execute(_CURRENT_SCHEMA_SQL)
         schema = result.scalar()
         schema = schema.strip() if schema else schema
         logger.debug("Current schema returned: %s", schema)
