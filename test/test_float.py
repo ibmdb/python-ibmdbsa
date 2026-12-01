@@ -94,7 +94,9 @@ class TestFloatRoundTrip(fixtures.TestBase):
         )
         inspector = inspect(connection)
         schema = connection.dialect.normalize_name(
-            connection.exec_driver_sql("VALUES CURRENT SCHEMA").scalar().strip()
+            connection.exec_driver_sql(
+                "SELECT CURRENT SCHEMA FROM SYSIBM.SYSDUMMY1"
+            ).scalar().strip()
         )
         columns = inspector.get_columns("float_reflect", schema=schema)
         type_ = next(c["type"] for c in columns if c["name"] == "amount")

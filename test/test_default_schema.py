@@ -37,7 +37,7 @@ class TestDefaultSchemaName(fixtures.TestBase):
     def test_uses_server_current_schema(self):
         connection = _Connection()
         eq_(DB2Dialect_ibm_db()._get_default_schema_name(connection), "db2inst1")
-        eq_(connection.statements, ["VALUES CURRENT SCHEMA"])
+        eq_(connection.statements, ["SELECT CURRENT SCHEMA FROM SYSIBM.SYSDUMMY1"])
 
 
 class TestDefaultSchemaReflection(fixtures.TestBase):
@@ -45,7 +45,9 @@ class TestDefaultSchemaReflection(fixtures.TestBase):
     __backend__ = True
 
     def test_default_schema_matches_server(self, connection):
-        current = connection.exec_driver_sql("VALUES CURRENT SCHEMA").scalar()
+        current = connection.exec_driver_sql(
+            "SELECT CURRENT SCHEMA FROM SYSIBM.SYSDUMMY1"
+        ).scalar()
         expected = connection.dialect.normalize_name(current.strip())
         eq_(connection.dialect.default_schema_name, expected)
         eq_(inspect(connection).default_schema_name, expected)
