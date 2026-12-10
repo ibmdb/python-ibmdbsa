@@ -5,7 +5,7 @@ The IBM_DB_SA adapter provides the Python/SQLAlchemy interface to IBM Data Serve
 
 Version
 --------
-0.5.0 (2026/03/18)
+0.5.1 (2026/12/10)
 
 Prerequisites
 --------------

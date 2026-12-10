@@ -17,7 +17,7 @@
 # | Contributors: Jaimy Azle, Mike Bayer                                     |
 # +--------------------------------------------------------------------------+
 
-__version__ = '0.5.0'
+__version__ = '0.5.1'
 
 from . import ibm_db, pyodbc, base
 

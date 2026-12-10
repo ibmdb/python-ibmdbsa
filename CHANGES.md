@@ -1,3 +1,9 @@
+2026-12-10, Version 0.5.1
+=========================
+
+ * Fix default schema lookup on Db2 for z/OS (#208) (bchoudhary6415)
+
+
 2026-11-27, Version 0.5.0
 =========================
 
